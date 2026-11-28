@@ -44,12 +44,12 @@ function HomePage() {
 
         <div className="monument-foot">
           <div className="lead">
-            Six designers. Thirty-one commissions. Independent since 2019,
+            Six designers. Thirty-two commissions. Independent since 2019,
             working slowly on identity, editorial and civic systems.
           </div>
           <div>
             <div className="eyebrow" style={{ marginBottom: 8 }}>↓ Selected work</div>
-            <div className="meta">08 projects indexed</div>
+            <div className="meta">{String(P.length).padStart(2, "0")} projects indexed</div>
           </div>
           <div style={{ textAlign: "right" }}>
             <a href="#/contact" className="link-arrow">Book a conversation</a>
@@ -80,7 +80,7 @@ function HomePage() {
         <div className="edge" style={{ padding: "80px var(--edge) 32px" }}>
           <div className="grid12">
             <div className="col-span-12 flex justify-between items-baseline" style={{ paddingBottom: 14, borderBottom: "1px solid var(--rule)" }}>
-              <span className="eyebrow">§ 01 — Selected, MMXXII – MMXXV</span>
+              <span className="eyebrow">§ 01 — Selected, MMXXII – MMXXVI</span>
               <a href="#/work" className="meta" style={{ borderBottom: "1px solid currentColor", paddingBottom: 2 }}>Complete index →</a>
             </div>
           </div>

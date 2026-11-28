@@ -18,7 +18,7 @@ function WorkPage() {
             Index of <em>work</em><br />and preoccupations.
           </h1>
           <div className="col-span-4 body-m reveal delay-2" style={{ marginTop: 40, alignSelf: "end", color: "var(--ink-2)" }}>
-            Thirty-one commissions since the studio opened. Eight are shown here;
+            Thirty-two commissions since the studio opened. Nine are shown here;
             the remainder live in the archive or under non-disclosure — write to us.
           </div>
         </div>

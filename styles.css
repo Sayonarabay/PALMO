@@ -347,12 +347,16 @@ hr.rule-soft {
 
 /* ---- Utilities ---- */
 .col-span-12 { grid-column: span 12; }
+.col-span-10 { grid-column: span 10; }
+.col-span-9 { grid-column: span 9; }
 .col-span-8 { grid-column: span 8; }
 .col-span-7 { grid-column: span 7; }
 .col-span-6 { grid-column: span 6; }
 .col-span-5 { grid-column: span 5; }
 .col-span-4 { grid-column: span 4; }
 .col-span-3 { grid-column: span 3; }
+.col-span-2 { grid-column: span 2; }
+.col-span-1 { grid-column: span 1; }
 
 .flex { display: flex; }
 .flex-col { flex-direction: column; }
@@ -723,8 +727,10 @@ hr.rule-soft {
 
 /* ---- Responsive ---- */
 @media (max-width: 900px) {
+  .col-span-10, .col-span-9,
   .col-span-8, .col-span-7, .col-span-6,
-  .col-span-5, .col-span-4, .col-span-3 { grid-column: span 12; }
+  .col-span-5, .col-span-4, .col-span-3,
+  .col-span-2, .col-span-1 { grid-column: span 12; }
   .nav ul { gap: 18px; }
   .nav .clock { display: none; }
   .work-row { grid-template-columns: 32px 1fr 80px; }
@@ -811,4 +817,84 @@ hr.rule-soft {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- Case: dark theme (projects shot on black, e.g. Mixtur) ---- */
+.case-dark {
+  --paper: #000;
+  --paper-2: #0d0d0e;
+  --paper-3: #18181a;
+  --ink: oklch(0.95 0.006 85);
+  --ink-2: oklch(0.78 0.006 85);
+  --ink-3: oklch(0.58 0.006 85);
+  --rule: oklch(1 0 0 / 0.22);
+  --rule-soft: oklch(1 0 0 / 0.1);
+  background: var(--paper);
+  color: var(--ink);
+}
+.case-dark .project-cover { background: var(--paper); }
+.case-dark .project-cover img { object-fit: contain; height: 100%; transform: none; }
+
+/* ---- Case gallery ---- */
+.case-gallery {
+  display: grid;
+  gap: clamp(48px, 8vw, 120px);
+  padding-top: 40px;
+  padding-bottom: clamp(80px, 10vw, 140px);
+}
+.case-full .case-fig { width: fit-content; max-width: min(100%, 1280px); margin-inline: auto; }
+.case-full .case-fig img, .case-full .case-fig video { width: auto; max-width: 100%; max-height: 92vh; }
+.case-pair .case-fig img, .case-pair .case-fig video { max-height: 86vh; object-fit: contain; }
+.case-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  align-items: end;
+}
+.case-fig { position: relative; margin: 0; display: flex; flex-direction: column; }
+.case-fig .media { flex: 1; min-height: 0; overflow: hidden; background: var(--paper); }
+.case-fig img, .case-fig video {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain;
+}
+.case-fig img, .case-fig video { height: auto; }
+.case-fig figcaption {
+  padding-top: 14px;
+  display: flex; gap: 12px; align-items: baseline;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.case-fig .fig-n { color: var(--ink); }
+
+/* ---- Case palette: concert pairs rendered as bar fields ---- */
+.case-palette { padding-top: 64px; padding-bottom: 80px; border-top: 1px solid var(--rule); }
+.case-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px var(--gutter);
+}
+.swatch .bars {
+  aspect-ratio: 1 / 1;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--b) 0 3px, transparent 3px 9px,
+      var(--b) 9px 10px, transparent 10px 17px,
+      var(--b) 17px 22px, transparent 22px 31px),
+    var(--a);
+  transition: background-position 1.2s var(--ease);
+}
+.swatch:hover .bars { background-position: 31px 0, 0 0; }
+.swatch-meta {
+  display: grid; gap: 2px; margin-top: 10px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.swatch-meta span:first-child { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .case-pair { grid-template-columns: 1fr; }
+  .case-swatches { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .case-swatches { grid-template-columns: repeat(2, 1fr); }
 }
